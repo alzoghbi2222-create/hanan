@@ -1,0 +1,67 @@
+// مصفوفة كلمات الحب
+const messages = [
+    "أنتي أجمل من الورد 🌹",
+    "ضحكتك هي اللي منورة حياتي ✨",
+    "مقدرش أعيش من غيرك يا حنان ❤️",
+    "يا أجمل صدفة في عمري كله 💖",
+    "حبك في قلبي بيزيد كل ثانية ⏳"
+];
+
+let messageIndex = 0;
+
+function checkPass() {
+    // بناخد اللي مكتوب ونشيل أي مسافات زيادة
+    const q1 = document.getElementById('q1').value.trim();
+    const q2 = document.getElementById('q2').value.trim();
+    const q3 = document.getElementById('q3').value.trim();
+
+    // التأكد من الإجابة (حنان) وتاريخ الميلاد (26/9)
+    if (q1 === "حنان" && q2 === "26" && q3 === "9") {
+        
+        // إخفاء شاشة الدخول وإظهار المحتوى
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+        
+        // تشغيل الموسيقى
+        const audio = document.getElementById('bgMusic');
+        audio.play().catch(e => console.log("المتصفح محتاج تفاعل عشان يشغل الصوت"));
+
+        startHearts(); // بدء القلوب
+        setInterval(changeText, 3000); // تغيير الكلام
+    } else {
+        // لو البيانات غلط
+        const errorMsg = document.getElementById('error-msg');
+        errorMsg.classList.remove('hidden');
+        errorMsg.innerText = "حاولي تاني يا حنان.. ركزي في التاريخ 😉";
+    }
+}
+
+function changeText() {
+    const textElement = document.getElementById('text-slider');
+    if(textElement) {
+        textElement.innerText = messages[messageIndex];
+        messageIndex = (messageIndex + 1) % messages.length;
+    }
+}
+
+function startHearts() {
+    const container = document.getElementById('hearts-container');
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-particle');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.position = 'fixed';
+        heart.style.bottom = '0';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+// دالة الواتساب
+function sendLove() {
+    const phoneNumber = "2010xxxxxxxx"; // حط رقمك هنا
+    const message = "أنا دخلت الموقع وشفت المفاجأة.. بجد بحبك أوي يا حبيبي! ❤️🌹";
+    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+}

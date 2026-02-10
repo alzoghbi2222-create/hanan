@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي حنان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h2>دخول للملكات فقط 👑</h2>
+            <div class="input-group">
+                <label>من هي أجمل فتاة في الكون؟</label>
+                <input type="text" id="q1" placeholder="الإجابة هنا...">
+            </div>
+            <div class="input-group">
+                <label>يوم ميلادك؟</label>
+                <input type="number" id="q2" placeholder="DD">
+            </div>
+            <div class="input-group">
+                <label>شهر ميلادك؟</label>
+                <input type="number" id="q3" placeholder="MM">
+            </div>
+            <button onclick="checkPass()">دخول لقلبي</button>
+            <p id="error-msg" class="hidden">حاولي تاني يا روحي.. الإجابة غلط ❌</p>
+        </div>
+    </div>
+
+    <div id="main-content" class="screen hidden">
+        <div class="content-wrapper">
+            <div class="floating-hearts" id="hearts-container"></div>
+            
+            <h1 class="glow-text">أهلاً بيكي يا حنان يا ست البنات ❤️</h1>
+            
+            <div class="photo-frame">
+                <img src="image.jpg" alt="Our Beautiful Memory" id="love-img">
+            </div>
+
+            <div class="love-letter">
+                <p id="text-slider">أنتي مش بس حبيبتي.. أنتي دنيتي كلها</p>
+            </div>
+
+            <div class="praise-section">
+                <p>يا صاحبة العيون اللي بتدوخني، يا حنان يا أصل الحنان، الضحكة منك بترد الروح.. ربنا يخليكي ليا وما يحرمنيش منك أبداً يا أجمل صدفة في عمري.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
